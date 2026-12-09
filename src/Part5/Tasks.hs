@@ -4,29 +4,31 @@ import Util(notImplementedYet)
 
 -- Реализуйте левую свёртку
 myFoldl :: (b -> a -> b) -> b -> [a] -> b
-myFoldl = notImplementedYet
+myFoldl f b [] = b
+myFoldl f b (a:as) = myFoldl f (f b a) as
 
 -- Реализуйте правую свёртку
 myFoldr :: (a -> b -> b) -> b -> [a] -> b
-myFoldr = notImplementedYet
+myFoldr f b [] = b
+myFoldr f b (a:as) = f a (myFoldr f b as)
 
 -- Используя реализации свёрток выше, реализуйте все остальные функции в данном файле
 
 myMap :: (a -> b) -> [a] -> [b]
-myMap f = notImplementedYet
+myMap f as = myFoldr (\a b -> [f a] ++ b) [] as
 
 myConcatMap :: (a -> [b]) -> [a] -> [b]
-myConcatMap f = notImplementedYet
+myConcatMap f as = myFoldr (\a b -> f a ++ b) [] as
 
 myConcat :: [[a]] -> [a]
-myConcat = notImplementedYet
+myConcat as = myFoldr (\a b -> a ++ b) [] as
 
 myReverse :: [a] -> [a]
-myReverse = notImplementedYet
+myReverse as = myFoldl (\b a -> [a] ++ b) [] as
 
 myFilter :: (a -> Bool) -> [a] -> [a]
-myFilter p = notImplementedYet
+myFilter p as = myFoldr (\a b -> if p a then [a] ++ b else b) [] as
 
 myPartition :: (a -> Bool) -> [a] -> ([a], [a])
-myPartition p = notImplementedYet
+myPartition p as = myFoldr (\a ~(bt, bf) -> if p a then ([a] ++ bt, bf) else (bt, [a] ++ bf)) ([], []) as
 
